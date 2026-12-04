@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usaid Raza | Front-End Developer</title>
+  <meta name="description" content="Portfolio of Usaid Raza, a front-end developer and Saylani IT student.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #efe6d2;
+      --surface: #f7f1e3;
+      --ink: #14291f;
+      --muted: #56665a;
+      --line: #d3c4a3;
+      --accent: #1d4a37;
+      --accent-soft: #e2d7bb;
+      --radius: 14px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    a { color: var(--accent); }
+    a:hover { color: var(--ink); }
+    img { max-width: 100%; height: auto; }
+
+    /* ---------- Navbar ---------- */
+    .site-nav {
+      background: rgba(239, 230, 210, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-nav .navbar-brand {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .site-nav .nav-link {
+      color: var(--muted);
+      font-weight: 500;
+      padding: 0.5rem 0.9rem !important;
+    }
+    .site-nav .nav-link:hover,
+    .site-nav .nav-link.active { color: var(--accent); }
+
+    /* ---------- Scroll zoom hero ---------- */
+    .hero-zoom-track {
+      position: relative;
+      height: 200vh;
+    }
+    .hero-zoom-stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 1.5rem 3rem;
+    }
+    .hero-inner {
+      max-width: 1000px;
+      text-align: center;
+    }
+    .hero .role {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.6rem);
+      margin-bottom: 1.2rem;
+    }
+    .hero .lead-muted {
+      color: var(--muted);
+      max-width: 60ch;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    .hero .hero-btns {
+      margin-top: 2rem;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* The "&" that zooms into the photo section */
+    .zoom-word {
+      display: inline-block;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(4rem, 9vw, 7rem);
+      font-weight: 600;
+      line-height: 0.8;
+      vertical-align: middle;
+      color: var(--accent);
+      transform-origin: center center;
+      will-change: transform, opacity;
+      padding: 0 0.08em;
+    }
+
+    /* Photo section that appears behind the hero */
+    .photo-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 1.2rem;
+      padding: 5rem 1.5rem 2rem;
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+      will-change: opacity, transform;
+      background: radial-gradient(800px 460px at 50% 45%, rgba(29, 74, 55, 0.12), transparent 68%), var(--bg);
+    }
+    .photo-layer h2 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin: 0;
+    }
+    .photo-layer p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Photo placeholder: replace with <img src="photo.jpg" alt="Usaid Raza" class="photo-frame"> later */
+    .photo-frame {
+      width: min(260px, 60vw);
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      border: 1px dashed #a9b5a4;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 3rem;
+      font-weight: 600;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .btn-accent:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .btn-outline-ink {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      padding: 0.7rem 1.4rem;
+      border-radius: 10px;
+      font-weight: 500;
+    }
+    .btn-outline-ink:hover { background: var(--ink); color: #fff; }
+
+    /* ---------- Sections ---------- */
+    section { padding: 5.5rem 0; }
+    .section-alt { background: var(--surface); border-block: 1px solid var(--line); }
+    .eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin-bottom: 1rem; }
+    .lead-muted { color: var(--muted); max-width: 60ch; }
+
+    /* ---------- Cards ---------- */
+    .card-plain {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      height: 100%;
+    }
+    .card-plain h3 { font-size: 1.25rem; margin-bottom: 0.5rem; }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin: 0 0.3rem 0.4rem 0;
+      font-weight: 500;
+    }
+    .tag.muted-tag { background: #f5eedf; color: var(--muted); }
+
+    /* Skills */
+    .skill-row + .skill-row { margin-top: 1.25rem; }
+    .skill-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .skill-bar {
+      height: 8px;
+      background: #dccfb0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .skill-bar span {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 1.2s var(--ease);
+    }
+    .skill-bar span.pending { width: 0 !important; }
+
+    /* Timeline */
+    .timeline-item {
+      border-left: 2px solid var(--line);
+      padding: 0 0 2rem 1.5rem;
+      position: relative;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -7px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .timeline-item .when { font-size: 0.85rem; color: var(--muted); }
+
+    /* Contact */
+    .contact-link {
+      display: block;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+    .contact-link small { display: block; color: var(--muted); font-weight: 400; }
+
+    /* Card hover and reveal animations */
+    .card-plain,
+    .contact-link,
+    .timeline-item {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .card-plain:hover,
+    .contact-link:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 30px rgba(20, 41, 31, 0.10);
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .reveal.is-visible.card-plain:hover,
+    .reveal.is-visible.contact-link:hover { transform: translateY(-6px); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 2rem 0;
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 767.98px) {
+      section { padding: 4rem 0; }
+      .card-plain { padding: 1.4rem; }
+      .photo-layer { padding-top: 4.5rem; }
+    }
+
+    /* ---------- Reduced motion: no scroll zoom, plain layout ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-zoom-track { height: auto; }
+      .hero-zoom-stage { position: relative; height: auto; min-height: 0; overflow: visible; }
+      .hero { position: relative; min-height: 90vh; }
+      .photo-layer { position: relative; opacity: 1; transform: none; padding: 4rem 1.5rem; min-height: 60vh; }
+      .zoom-word { transform: none !important; }
+      .card-plain, .contact-link, .timeline-item, .reveal, .skill-bar span {
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg site-nav sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Usaid Raza</a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero with scroll zoom -->
+  <div class="hero-zoom-track" id="heroTrack">
+    <div class="hero-zoom-stage">
+
+      <!-- Photo section, revealed as the hero zooms away -->
+      <div class="photo-layer" id="photoLayer">
+        <!-- PHOTO PLACEHOLDER: swap the div below for <img src="photo.jpg" alt="Usaid Raza" class="photo-frame"> when ready -->
+        <div class="photo-frame" role="img" aria-label="Photo placeholder">UR</div>
+        <h2>Usaid Raza</h2>
+        <p>Front-End Developer, Saylani Mass IT Training</p>
+      </div>
+
+      <header id="home" class="hero">
+        <div class="hero-inner" id="heroInner">
+          <p class="role hf">Front-End Developer</p>
+          <h1>
+            <span class="hf">Hi, I'm Usaid Raza.</span><br>
+            <span class="hf">I build clean</span>
+            <span class="zoom-word hf" id="zoomWord">&amp;</span>
+            <span class="hf">responsive websites.</span>
+          </h1>
+          <p class="lead-muted hf">
+            I am a student at Saylani Mass IT Training, working with HTML, CSS and Bootstrap to turn ideas into pages that work well on every screen. Java is my next step.
+          </p>
+          <div class="hero-btns hf">
+            <a href="#projects" class="btn btn-accent">View my work</a>
+            <a href="#contact" class="btn btn-outline-ink">Get in touch</a>
+          </div>
+        </div>
+      </header>
+
+    </div>
+  </div>
+
+  <!-- About -->
+  <section id="about" class="section-alt">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">A bit about me</h2>
+        </div>
+        <div class="col-lg-8">
+          <p class="fs-5">
+            I am learning web development through the Saylani Mass IT Training program. So far I have built layouts, styled pages and made them responsive with Bootstrap.
+          </p>
+          <p class="text-secondary">
+            I care about clear structure, readable code and designs that stay simple. I am currently learning Java to strengthen my programming fundamentals and move toward more complete applications.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="container">
+      <p class="eyebrow">Skills</p>
+      <h2 class="section-title">What I work with</h2>
+      <p class="lead-muted mb-5">Current levels are a self-assessment and will change as I keep learning.</p>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card-plain">
+            <div class="skill-row">
+              <div class="skill-label"><span>HTML</span><span>Comfortable</span></div>
+              <div class="skill-bar"><span style="width: 85%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-label"><span>CSS</span><span>Comfortable</span></div>
+              <div class="skill-bar"><span style="width: 80%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-label"><span>Bootstrap 5</span><span>Comfortable</span></div>
+              <div class="skill-bar"><span style="width: 78%"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card-plain">
+            <div class="skill-row">
+              <div class="skill-label"><span>Java</span><span>Learning</span></div>
+              <div class="skill-bar"><span style="width: 35%"></span></div>
+            </div>
+            <div class="skill-row">
+              <div class="skill-label"><span>Git and GitHub</span><span>Basics</span></div>
+              <div class="skill-bar"><span style="width: 50%"></span></div>
+            </div>
+            <div class="mt-4">
+              <span class="tag">Responsive design</span>
+              <span class="tag">Layouts</span>
+              <span class="tag">Problem solving</span>
+              <span class="tag muted-tag">JavaScript (next)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section-alt">
+    <div class="container">
+      <p class="eyebrow">Projects</p>
+      <h2 class="section-title">Selected work</h2>
+      <p class="lead-muted mb-4">A selection of my recent work. The full list is on my GitHub.</p>
+      <a href="https://github.com/usaidraza120" target="_blank" rel="noopener" class="btn btn-outline-ink mb-5">View all projects on GitHub &rarr;</a>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="card-plain d-flex flex-column">
+            <h3>Portfolio Landing Page</h3>
+            <p class="text-secondary flex-grow-1">A responsive personal landing page built with Bootstrap 5 and custom CSS.</p>
+            <div class="mb-3">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span>
+            </div>
+            <a href="#" class="fw-semibold text-decoration-none">View project &rarr;</a>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card-plain d-flex flex-column">
+            <h3>Responsive Product Page</h3>
+            <p class="text-secondary flex-grow-1">A product layout with a grid, navigation and a mobile-first menu.</p>
+            <div class="mb-3">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Bootstrap</span>
+            </div>
+            <a href="#" class="fw-semibold text-decoration-none">View project &rarr;</a>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card-plain d-flex flex-column">
+            <h3>Contact Form Layout</h3>
+            <p class="text-secondary flex-grow-1">A styled form with validation-ready fields and accessible labels.</p>
+            <div class="mb-3">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag muted-tag">JavaScript (planned)</span>
+            </div>
+            <a href="#" class="fw-semibold text-decoration-none">View project &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <p class="eyebrow">Education</p>
+          <h2 class="section-title">Learning path</h2>
+        </div>
+        <div class="col-lg-8">
+          <div class="timeline-item mb-4">
+            <p class="when mb-1">Present</p>
+            <h3 class="h5 mb-1">Web Development Student</h3>
+            <p class="text-secondary mb-0">Saylani Mass IT Training. Front-end development with HTML, CSS and Bootstrap.</p>
+          </div>
+          <div class="timeline-item">
+            <p class="when mb-1">Next</p>
+            <h3 class="h5 mb-1">Java Programming</h3>
+            <p class="text-secondary mb-0">Core Java concepts, object-oriented programming and basic problem solving.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section-alt">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-title">Let's work together</h2>
+          <p class="lead-muted">I am open to internships, freelance front-end work and collaboration. Reach out using any of the links here.</p>
+        </div>
+        <div class="col-lg-7">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <!-- WHATSAPP: same number as above, digits only -->
+              <a class="contact-link" href="https://wa.me/+923320820109" target="_blank" rel="noopener">
+                WhatsApp
+                <small>Chat directly on WhatsApp</small>
+              </a>
+            </div>
+            <div class="col-sm-6">
+              <a class="contact-link" href="mailto:usaidmemon301@gmail.com">
+                Email
+                <small>your.email@example.com</small>
+              </a>
+            </div>
+            <div class="col-sm-6">
+              <a class="contact-link" href="https://github.com/usaidraza120" target="_blank" rel="noopener">
+                GitHub
+                <small>github.com/usaidraza120</small>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container d-flex flex-column flex-sm-row justify-content-between gap-2 text-center text-sm-start">
+      <span>&copy; <span id="year"></span> Usaid Raza</span>
+      <span>Built with HTML, CSS and Bootstrap</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Close mobile menu after tapping a link
+    const navLinks = document.querySelectorAll("#mainNav .nav-link");
+    const navCollapse = document.getElementById("mainNav");
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        if (navCollapse.classList.contains("show")) {
+          bootstrap.Collapse.getOrCreateInstance(navCollapse).hide();
+        }
+      });
+    });
+
+    // Highlight nav link for the section in view
+    const sectionEls = document.querySelectorAll("section[id]");
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#" + entry.target.id));
+        }
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    sectionEls.forEach(s => navObserver.observe(s));
+
+    // ---------- Hero scroll zoom ----------
+    if (!reduceMotion) {
+      const track = document.getElementById("heroTrack");
+      const zoomWord = document.getElementById("zoomWord");
+      const photoLayer = document.getElementById("photoLayer");
+      const hero = document.getElementById("home");
+      const fadeItems = Array.from(document.querySelectorAll(".hf"));
+      const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+      const easeOut = t => 1 - Math.pow(1 - t, 3);
+
+      let target = 0, current = 0, raf = 0;
+
+      function updateTarget() {
+        const distance = track.offsetHeight - window.innerHeight;
+        if (distance <= 0) return;
+        const rect = track.getBoundingClientRect();
+        target = clamp(-rect.top / distance, 0, 1);
+        if (!raf) raf = requestAnimationFrame(loop);
+      }
+
+      function loop() {
+        current += (target - current) * 0.2;
+        if (Math.abs(target - current) < 0.0008) current = target;
+        render(current);
+        raf = current !== target ? requestAnimationFrame(loop) : 0;
+      }
+
+      function render(p) {
+        const z = clamp(p / 0.72, 0, 1);
+        const maxScale = window.innerWidth <= 860 ? 16 : 40;
+        const scale = 1 + Math.pow(z * z * (3 - 2 * z), 1.55) * maxScale;
+        zoomWord.style.transform = `scale(${scale.toFixed(3)})`;
+
+        // Hero text fades out as the zoom grows
+        const fade = 1 - clamp((z - 0.2) * 2.2, 0, 1);
+        fadeItems.forEach(el => { el.style.opacity = String(fade); });
+        hero.style.pointerEvents = z > 0.45 ? "none" : "auto";
+
+        // Photo section rises in behind the zoom
+        const r = clamp((p - 0.3) / 0.5, 0, 1);
+        const e = easeOut(r);
+        photoLayer.style.opacity = String(clamp(r * 2.25, 0, 1));
+        photoLayer.style.transform = `translate3d(0, ${((1 - e) * 30).toFixed(1)}px, 0) scale(${(0.88 + 0.12 * e).toFixed(3)})`;
+        photoLayer.style.pointerEvents = r >= 1 ? "auto" : "none";
+      }
+
+      window.addEventListener("scroll", updateTarget, { passive: true });
+      window.addEventListener("resize", updateTarget, { passive: true });
+      updateTarget();
+    }
+
+    // ---------- Card and skill bar reveals ----------
+    if (!reduceMotion) {
+      const revealTargets = document.querySelectorAll(".card-plain, .contact-link, .timeline-item");
+      const bars = document.querySelectorAll(".skill-bar");
+      bars.forEach(bar => bar.querySelectorAll("span").forEach(b => b.classList.add("pending")));
+
+      const revealObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          if (el.classList.contains("skill-bar")) {
+            el.querySelectorAll("span").forEach(b => b.classList.remove("pending"));
+          } else {
+            el.classList.add("is-visible");
+          }
+          obs.unobserve(el);
+        });
+      }, { threshold: 0.15 });
+
+      revealTargets.forEach((el, i) => {
+        el.classList.add("reveal");
+        el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+        revealObserver.observe(el);
+      });
+      bars.forEach(bar => revealObserver.observe(bar));
+    }
+  </script>
+</body>
+</html>
